@@ -124,6 +124,18 @@ export default async function ClinicPage({ params }: Props) {
             <h2 id="about" className="text-2xl">About the clinic</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
             {/* W5: show the clinic's "What to bring" list here, the same way this page shows its prices below. */}
+            {clinic.whatToBring && clinic.whatToBring.length > 0 && (
+  <div className="grid gap-2">
+    <h3 className="text-lg font-semibold">What to bring</h3>
+    <ul className="list-disc pl-5">
+      {clinic.whatToBring.map((row) => (
+        <li key={row.id ?? row.item} className="text-ink-soft">
+          {row.item}
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
           </section>
 
           {repairs.length > 0 && (
